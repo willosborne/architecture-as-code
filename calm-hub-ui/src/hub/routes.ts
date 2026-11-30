@@ -8,6 +8,12 @@ export const SCREEN_ROUTE = '/extensions/:extensionId/:contributionId';
 
 export const SEARCH_PATH = '/search';
 
+export const WORKSPACES_PATH = '/workspaces';
+
+export const WORKSPACE_ROUTE = '/workspaces/:namespace/:workspace';
+
+export const workspacePath = (namespace: string, workspace: string): string => generatePath(WORKSPACE_ROUTE, { namespace, workspace });
+
 /** The top-level chat view (#3803). Return points name it by kind, so no link needs the path. */
 export const CHAT_PATH = '/chat';
 

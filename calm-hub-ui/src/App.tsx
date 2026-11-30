@@ -4,7 +4,9 @@ import { ExtensionScreenPage } from './extensions/ExtensionScreenPage.js';
 import { ChatPage } from './extensions/chat/ChatPage.js';
 import { ChatSessionProvider } from './extensions/chat/ChatSessionContext.js';
 import Hub from './hub/Hub.js';
-import { CHAT_PATH, RESOURCE_ROUTE, SCREEN_ROUTE, SEARCH_PATH } from './hub/routes.js';
+import { CHAT_PATH, RESOURCE_ROUTE, SCREEN_ROUTE, SEARCH_PATH, WORKSPACE_ROUTE, WORKSPACES_PATH } from './hub/routes.js';
+import { WorkspacesPage } from './workspaces/WorkspacesPage.js';
+import { WorkspacePage } from './workspaces/WorkspacePage.js';
 import { AdminPage } from './admin/AdminPage.js';
 import { NamespacesPanel } from './admin/panels/NamespacesPanel.js';
 import { DomainsPanel } from './admin/panels/DomainsPanel.js';
@@ -29,6 +31,8 @@ function App() {
                                 <Routes>
                                     <Route path={SCREEN_ROUTE} element={<ExtensionScreenPage />} />
                                     <Route path={CHAT_PATH} element={<ChatPage />} />
+                                    <Route path={WORKSPACES_PATH} element={<WorkspacesPage />} />
+                                    <Route path={WORKSPACE_ROUTE} element={<WorkspacePage />} />
                                     <Route path="/" element={<Hub />} />
                                     <Route path={SEARCH_PATH} element={<Hub />} />
                                     {/* The standalone /visualizer page was removed; redirect old links to the hub. */}

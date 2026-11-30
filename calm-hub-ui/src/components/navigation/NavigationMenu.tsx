@@ -4,6 +4,7 @@ import { UserAccessContext } from '../../admin/context/UserAccessContext.js';
 import { useUiConfig } from '../ui-config/UiConfigContext.js';
 import { ExtensionMenuGroup } from '../navbar/ExtensionMenuGroup.js';
 import { MenuInfo } from '../navbar/MenuInfo.js';
+import { WORKSPACES_PATH } from '../../hub/routes.js';
 import { extensionsHeading, useNavigationSettings } from './navigation-settings.js';
 
 function menuNavClass({ isActive }: { isActive: boolean }) {
@@ -29,6 +30,11 @@ export function NavigationMenu({ onNavigate }: NavigationMenuProps) {
                 <li>
                     <NavLink to="/" className={menuNavClass} onClick={onNavigate} end>
                         Home
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink to={WORKSPACES_PATH} className={menuNavClass} onClick={onNavigate}>
+                        Workspaces
                     </NavLink>
                 </li>
                 {showAdminLink && (
