@@ -52,6 +52,7 @@ const summary = ({ repositories, documents, ...rest }: Workspace): WorkspaceSumm
     repositoryCount: repositories.length,
 });
 
+const WORKSPACES_PATH = /^\/api\/calm\/namespaces\/([^/]+)\/workspaces$/;
 const WORKSPACE_PATH = /^\/api\/calm\/namespaces\/([^/]+)\/workspaces\/([^/]+)$/;
 
 export function createWorkspaceMockAdapter(workspaces: Workspace[] = MOCK_WORKSPACES, delayMs = 150): AxiosAdapter {
@@ -60,15 +61,24 @@ export function createWorkspaceMockAdapter(workspaces: Workspace[] = MOCK_WORKSP
         const reply = (status: number, data: unknown): AxiosResponse => ({ status, statusText: '', data, headers: {}, config });
         const url = config.url ?? '';
 
-        if (config.method === 'get' && url === '/api/calm/workspaces') {
-            return reply(200, { values: workspaces.map(summary) });
+        if (config.method !== 'get') {
+            throw notFound(config);
         }
-        const match = config.method === 'get' ? WORKSPACE_PATH.exec(url) : null;
+        const list = WORKSPACES_PATH.exec(url);
+        if (list) {
+            const namespace = decodeURIComponent(list[1]);
+            return reply(200, { values: workspaces.filter((w) => w.namespace === namespace).map(summary) });
+        }
+        const match = WORKSPACE_PATH.exec(url);
         const found = match && workspaces.find((w) => w.namespace === decodeURIComponent(match[1]) && w.name === decodeURIComponent(match[2]));
         if (found) {
             return reply(200, found);
         }
-        const response = reply(404, 'Not found');
-        throw new AxiosError('Request failed with status code 404', AxiosError.ERR_BAD_REQUEST, config, undefined, response);
+        throw notFound(config);
     };
+}
+
+function notFound(config: InternalAxiosRequestConfig): AxiosError {
+    const response: AxiosResponse = { status: 404, statusText: '', data: 'Not found', headers: {}, config };
+    return new AxiosError('Request failed with status code 404', AxiosError.ERR_BAD_REQUEST, config, undefined, response);
 }

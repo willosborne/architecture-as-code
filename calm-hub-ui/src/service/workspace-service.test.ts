@@ -16,21 +16,21 @@ afterEach(() => {
 });
 
 describe('fetchWorkspaces', () => {
-    it('returns the workspaces sorted by namespace, then name', async () => {
-        mock.onGet('/api/calm/workspaces').reply(200, { values: [summary('finos', 'b'), summary('acme', 'z'), summary('finos', 'a')] });
-        const result = await service.fetchWorkspaces();
-        expect(result.map((w) => `${w.namespace}/${w.name}`)).toEqual(['acme/z', 'finos/a', 'finos/b']);
+    it('returns the workspaces of the namespace sorted by name', async () => {
+        mock.onGet('/api/calm/namespaces/a%2Fb/workspaces').reply(200, { values: [summary('a/b', 'z'), summary('a/b', 'c')] });
+        const result = await service.fetchWorkspaces('a/b');
+        expect(result.map((w) => w.name)).toEqual(['c', 'z']);
     });
 
     it('returns no workspaces when the reply has no list', async () => {
-        mock.onGet('/api/calm/workspaces').reply(200, {});
-        expect(await service.fetchWorkspaces()).toEqual([]);
+        mock.onGet('/api/calm/namespaces/finos/workspaces').reply(200, {});
+        expect(await service.fetchWorkspaces('finos')).toEqual([]);
     });
 
     it('rejects on an error', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
-        mock.onGet('/api/calm/workspaces').reply(500);
-        await expect(service.fetchWorkspaces()).rejects.toThrow('Error fetching workspaces:');
+        mock.onGet('/api/calm/namespaces/finos/workspaces').reply(500);
+        await expect(service.fetchWorkspaces('finos')).rejects.toThrow('Error fetching workspaces for namespace finos:');
     });
 });
 
@@ -49,7 +49,7 @@ describe('fetchWorkspace', () => {
 
 describe('default instance', () => {
     it('reads the mock workspaces until the backend has them', async () => {
-        const result = await new WorkspaceService().fetchWorkspaces();
+        const result = await new WorkspaceService().fetchWorkspaces('finos');
         expect(result.map((w) => w.name)).toEqual(['payments-platform', 'trading-ops']);
     });
 });

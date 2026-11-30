@@ -40,6 +40,12 @@ vi.mock('../../../service/adr-service/adr-service.js', () => ({
     }),
 }));
 
+vi.mock('../../../service/workspace-service.js', () => ({
+    WorkspaceService: vi.fn().mockImplementation(function () {
+        return { fetchWorkspaces: vi.fn().mockResolvedValue([]) };
+    }),
+}));
+
 vi.mock('../../../service/convention-service.js', () => ({
     ConventionService: vi.fn().mockImplementation(function () {
         return { fetchConventionTypes: vi.fn().mockResolvedValue([]) };

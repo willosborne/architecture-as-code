@@ -2,7 +2,7 @@
  * Workspace payloads (#3856). The backend does not serve them yet: `WorkspaceService` reads them from
  * `workspaceMockAdapter` until it does.
  *
- * - `GET /api/calm/workspaces`                                  → `{ values: WorkspaceSummary[] }`
+ * - `GET /api/calm/namespaces/{namespace}/workspaces`           → `{ values: WorkspaceSummary[] }`
  * - `GET /api/calm/namespaces/{namespace}/workspaces/{name}`    → `Workspace`
  */
 

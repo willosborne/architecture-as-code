@@ -8,9 +8,7 @@ export const SCREEN_ROUTE = '/extensions/:extensionId/:contributionId';
 
 export const SEARCH_PATH = '/search';
 
-export const WORKSPACES_PATH = '/workspaces';
-
-export const WORKSPACE_ROUTE = '/workspaces/:namespace/:workspace';
+export const WORKSPACE_ROUTE = '/namespace/:namespace/workspaces/:workspace';
 
 export const workspacePath = (namespace: string, workspace: string): string => generatePath(WORKSPACE_ROUTE, { namespace, workspace });
 

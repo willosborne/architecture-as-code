@@ -2,7 +2,6 @@ import { useCallback, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AppLayout } from '../components/navigation/AppLayout.js';
 import { WorkspaceService } from '../service/workspace-service.js';
-import { WORKSPACES_PATH } from '../hub/routes.js';
 import { relativeTime } from './relative-time.js';
 import { useWorkspaceRequest } from './useWorkspaceRequest.js';
 import { WorkspaceSummaryTiles } from './WorkspaceSummaryTiles.js';
@@ -18,10 +17,10 @@ function WorkspaceBody() {
     const heading = (
         <div className="flex flex-col gap-1">
             <nav aria-label="Breadcrumb" className="text-sm text-base-content/70">
-                <Link to={WORKSPACES_PATH} className="link link-hover">
-                    Workspaces
+                <Link to={`/namespace/${encodeURIComponent(namespace)}`} className="link link-hover">
+                    {namespace}
                 </Link>{' '}
-                / {namespace}
+                / Workspaces
             </nav>
             <h1 className="text-2xl font-bold text-base-content">{workspace}</h1>
         </div>

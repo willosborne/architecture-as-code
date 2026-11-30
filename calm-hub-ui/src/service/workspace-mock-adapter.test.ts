@@ -5,12 +5,18 @@ import { createWorkspaceMockAdapter, MOCK_WORKSPACES } from './workspace-mock-ad
 const ax = axios.create({ adapter: createWorkspaceMockAdapter(MOCK_WORKSPACES, 0) });
 
 describe('createWorkspaceMockAdapter', () => {
-    it('lists a summary of each workspace', async () => {
-        const { data } = await ax.get('/api/calm/workspaces');
+    it('lists a summary of each workspace in the namespace', async () => {
+        const { data } = await ax.get('/api/calm/namespaces/finos/workspaces');
+        expect(data.values).toHaveLength(2);
         expect(data.values[0]).toEqual(
             expect.objectContaining({ namespace: 'finos', name: 'payments-platform', documentCount: 11, repositoryCount: 2 })
         );
         expect(data.values[0]).not.toHaveProperty('documents');
+    });
+
+    it('lists no workspaces for a namespace that has none', async () => {
+        const { data } = await ax.get('/api/calm/namespaces/other/workspaces');
+        expect(data.values).toEqual([]);
     });
 
     it('returns one workspace', async () => {
@@ -27,6 +33,6 @@ describe('createWorkspaceMockAdapter', () => {
     it('replies 404 for an unknown workspace or path', async () => {
         await expect(ax.get('/api/calm/namespaces/finos/workspaces/none')).rejects.toMatchObject({ response: { status: 404 } });
         await expect(ax.get('/api/calm/other')).rejects.toMatchObject({ response: { status: 404 } });
-        await expect(ax.post('/api/calm/workspaces')).rejects.toMatchObject({ response: { status: 404 } });
+        await expect(ax.post('/api/calm/namespaces/finos/workspaces')).rejects.toMatchObject({ response: { status: 404 } });
     });
 });

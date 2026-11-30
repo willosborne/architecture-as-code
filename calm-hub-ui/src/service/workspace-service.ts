@@ -11,16 +11,16 @@ export class WorkspaceService {
         this.ax = axiosInstance ?? axios.create({ adapter: createWorkspaceMockAdapter() });
     }
 
-    public async fetchWorkspaces(): Promise<WorkspaceSummary[]> {
+    public async fetchWorkspaces(namespace: string): Promise<WorkspaceSummary[]> {
         const headers = await getAuthHeaders();
         return this.ax
-            .get('/api/calm/workspaces', { headers })
+            .get(`/api/calm/namespaces/${encodeURIComponent(namespace)}/workspaces`, { headers })
             .then((res) => {
                 const values: WorkspaceSummary[] = Array.isArray(res.data?.values) ? res.data.values : [];
-                return values.sort((a, b) => a.namespace.localeCompare(b.namespace) || a.name.localeCompare(b.name));
+                return values.sort((a, b) => a.name.localeCompare(b.name));
             })
             .catch((error) => {
-                const errorMessage = 'Error fetching workspaces:';
+                const errorMessage = `Error fetching workspaces for namespace ${namespace}:`;
                 console.error('%s', errorMessage, error);
                 return Promise.reject(new Error(errorMessage));
             });

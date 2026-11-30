@@ -114,13 +114,10 @@ describe('Navbar menu button', () => {
         expect(menu).toHaveAttribute('data-modal');
         const close = within(menu).getByRole('button', { name: /close menu/i });
         const home = within(menu).getByRole('link', { name: /^home$/i });
-        const workspaces = within(menu).getByRole('link', { name: /^workspaces$/i });
         const admin = within(menu).getByRole('link', { name: /^admin$/i });
         expect(close).toHaveFocus();
         await user.tab();
         expect(home).toHaveFocus();
-        await user.tab();
-        expect(workspaces).toHaveFocus();
         await user.tab();
         expect(admin).toHaveFocus();
         await user.tab();
